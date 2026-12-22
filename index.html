@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Appa Birthday Surprise</title>
-<meta name="claude:search" content="A pastel birthday surprise website for Appa. Enter a username, tap the greeting, touch the cake twice, tap photos in a rotating circle, then open a letter with falling roses.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap">
 <style>
 /* one step per screen, centred, soft pastels */
@@ -48,7 +46,11 @@ input{padding:12px 18px;border-radius:30px;border:2px solid var(--rose);backgrou
 .age{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font:700 clamp(24px,7.5vw,38px)/1 "Dancing Script",cursive;color:var(--rose);text-shadow:0 2px 0 #fffaf2}
 .age b{font-size:1.7em}
 .env{width:min(230px,75%);animation:bob 2.2s ease-in-out infinite}
-.letter{background:var(--paper);font:500 17px/1.8 "Quicksand",sans-serif;text-align:left;padding:28px 20px;border-radius:14px;box-shadow:0 14px 34px #5a3d5c33;white-space:pre-line;overflow-wrap:anywhere;width:100%;box-sizing:border-box}
+/* hearts that appear and fade behind the letter */
+#hearts{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#hearts span{position:absolute;opacity:0;animation:beat ease-in-out infinite}
+@keyframes beat{0%{opacity:0;transform:translateY(20px) scale(.4)}40%{opacity:.95;transform:translateY(0) scale(1.15)}60%{opacity:.95;transform:translateY(-10px) scale(.95)}100%{opacity:0;transform:translateY(-40px) scale(.6)}}
+.letter{background:#fffaf2cc;font:500 17px/1.8 "Quicksand",sans-serif;text-align:left;padding:28px 20px;border-radius:14px;box-shadow:0 14px 34px #5a3d5c33;white-space:pre-line;overflow-wrap:anywhere;width:100%;box-sizing:border-box}
 .letter h2{font:700 32px/1.35 "Dancing Script",cursive;color:var(--rose);margin:0 0 16px;text-align:center}
 #music{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;width:46px;height:46px;border-radius:50%;border:2px solid var(--rose);background:var(--paper);font-size:20px}
 .fall{position:fixed;top:-50px;pointer-events:none;animation:fall linear forwards;z-index:5}
@@ -94,6 +96,7 @@ input{padding:12px 18px;border-radius:30px;border:2px solid var(--rose);backgrou
   </button>
 </section>
 <section id="note" hidden>
+  <div id="hearts" aria-hidden="true"></div>
   <div class="letter" id="letter"><h2>Happy Birthday, Appa! 💜👑</h2>Hi Appa, 🥹
 
 I am your little daughter, your naughty daughter! ❤️😈
@@ -161,10 +164,10 @@ With lots and lots of love,
 <button id="music" hidden aria-label="Music on or off">🔊</button>
 <button id="big" hidden aria-label="Close photo"><img id="bigimg" alt="Memory photo"></button>
 <script>
-// ===== Change photos and letter here =====
+// ===== Change photos and username here =====
 const USERNAME = "sandhiya's dada";
 const PHOTOS = [0,1,2,3,4,5,6].map(i=>`img/${i}.jpg`);
-// =========================================
+// ===========================================
 const $ = id => document.getElementById(id);
 const clean = s => s.toLowerCase().replace(/[^a-z]/g,'');
 function show(id){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)}
@@ -213,6 +216,13 @@ PHOTOS.forEach((src,i)=>{
   $('ring').append(b);
 });
 $('big').onclick=()=>$('big').hidden=true;
+// Background hearts (shown only on the letter page)
+const HEARTS=['❤️','💜','💖','🩷','💕'];
+for(let i=0;i<36;i++){
+  const h=document.createElement('span');h.textContent=HEARTS[i%HEARTS.length];
+  h.style.cssText=`left:${Math.random()*92}%;top:${Math.random()*94}%;font-size:${18+Math.random()*30}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${-Math.random()*5}s`;
+  $('hearts').append(h);
+}
 $('env').onclick=()=>{show('note');rain(['🌹','🌸','🌹'],70)};
 </script>
 </body></html>
