@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Appa Birthday Surprise</title>
+<meta name="claude:search" content="A pastel birthday surprise website for Appa. Enter a username, tap the greeting, touch the cake twice, tap photos in a rotating circle, then open a letter with falling roses.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap">
+<style>
+/* one step per screen, centred, soft pastels */
+:root{--pink:#ffdfd3;--lilac:#e8dcfa;--mint:#d6ecfb;--paper:#fffaf2;--ink:#5b4a72;--rose:#9a5fa8;color-scheme:light}
+body{background:linear-gradient(160deg,var(--pink),var(--lilac) 50%,var(--mint)) fixed var(--lilac);color:var(--ink);font:17px/1.6 "Quicksand",sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px;text-align:center}
+section{display:flex;flex-direction:column;align-items:center;gap:22px;animation:in .7s ease}
+@keyframes in{from{transform:translateY(18px)}}
+h1{font:700 clamp(36px,11vw,60px)/1.3 "Dancing Script",cursive;color:var(--rose);margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:700 17px "Quicksand",sans-serif;touch-action:manipulation}
+button{cursor:pointer;color:inherit;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+form{display:flex;flex-direction:column;gap:14px;width:100%;max-width:300px}
+input{padding:12px 18px;border-radius:30px;border:2px solid var(--rose);background:var(--paper);color:var(--ink);text-align:center;min-width:0}
+.btn{background:var(--rose);color:var(--paper);border:0;border-radius:30px;padding:12px}
+.plain{background:none;border:0;padding:0}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.cake{width:min(320px,95%)}
+.flame{animation:flick .5s infinite alternate;transform-origin:center bottom;transform-box:fill-box}
+@keyframes flick{to{transform:scale(.85,1.12)}}
+.blown .flame{display:none}
+.frame{background:var(--paper);border:0;padding:6px 6px 22px;border-radius:6px;box-shadow:0 8px 22px #5a3d5c55;position:relative}
+.frame::after{content:"💜";position:absolute;right:5px;bottom:1px;font-size:12px;line-height:20px}
+.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.lights{font-size:22px;letter-spacing:8px;color:#e6a93a;text-shadow:0 0 12px #fff2a8}
+#first{width:100%;gap:18px;display:flex;flex-direction:column;align-items:center}
+#first .frame{width:min(380px,100%);box-sizing:border-box}
+#first .frame img{aspect-ratio:auto;height:auto}
+.eye{width:.85em;height:.85em;vertical-align:-.08em}
+#first h1{font-size:clamp(28px,8.5vw,44px)}
+.ring{position:relative;width:100%;aspect-ratio:1;animation:spin 28s linear infinite}
+.ring button{position:absolute;width:25%;translate:-50% -50%;animation:spin 28s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#big{position:fixed;inset:0;z-index:8;background:#3d2540e6;display:grid;place-items:center;padding:24px;border:0;width:100%}
+#big img{max-width:100%;max-height:82vh;border:10px solid var(--paper);border-radius:8px;box-sizing:border-box}
+.wish{font:700 clamp(40px,13vw,66px)/1.15 "Dancing Script",cursive;display:flex;flex-direction:column;align-items:center}
+.wish div{display:flex}
+.wish span{display:inline-block;animation:hop 1.1s ease-in-out infinite,hue 2.4s linear infinite;text-shadow:0 3px 0 #fffaf2,0 0 18px #fff2a8}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.18) rotate(-6deg)}}
+@keyframes hue{0%,100%{color:#d9588b}33%{color:#8a63c9}66%{color:#3f8fc4}}
+.orbit{position:relative;width:100%}
+.age{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font:700 clamp(24px,7.5vw,38px)/1 "Dancing Script",cursive;color:var(--rose);text-shadow:0 2px 0 #fffaf2}
+.age b{font-size:1.7em}
+.env{width:min(230px,75%);animation:bob 2.2s ease-in-out infinite}
+.letter{background:var(--paper);font:500 17px/1.8 "Quicksand",sans-serif;text-align:left;padding:28px 20px;border-radius:14px;box-shadow:0 14px 34px #5a3d5c33;white-space:pre-line;overflow-wrap:anywhere;width:100%;box-sizing:border-box}
+.letter h2{font:700 32px/1.35 "Dancing Script",cursive;color:var(--rose);margin:0 0 16px;text-align:center}
+#music{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;width:46px;height:46px;border-radius:50%;border:2px solid var(--rose);background:var(--paper);font-size:20px}
+.fall{position:fixed;top:-50px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+</style>
+<main>
+<section id="login">
+  <h1>A little surprise for you 🎁</h1>
+  <form id="form">
+    <input id="user" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="off">
+    <button class="btn">Open</button>
+  </form>
+  <p id="err" role="alert"></p>
+</section>
+<section id="hello" hidden>
+  <button class="plain" id="first">
+    <h1>Happy Birthday, Appa <img class="eye" src="img/eye.png" alt="evil eye charm">💜<br>You are my hero. I am so blessed to have you.</h1>
+    <span class="frame"><img src="img/0.jpg" alt="Appa photo collage"></span>
+  </button>
+</section>
+<section id="party" hidden>
+  <h1 id="cakehead">Touch the cake</h1>
+  <div class="wish" id="wish" role="status" aria-label="Happy Birthday" hidden></div>
+  <button class="plain cake" id="cake" aria-label="Cake">
+    <svg viewBox="0 0 300 240" width="100%">
+      <g fill="#b9a5ee"><rect x="106" y="42" width="8" height="42"/><rect x="146" y="34" width="8" height="50"/><rect x="186" y="42" width="8" height="42"/></g>
+      <g fill="#ffb46b"><ellipse class="flame" cx="110" cy="30" rx="7" ry="12"/><ellipse class="flame" cx="150" cy="22" rx="7" ry="12"/><ellipse class="flame" cx="190" cy="30" rx="7" ry="12"/></g>
+      <rect x="75" y="80" width="150" height="70" rx="10" fill="#fff3d6"/>
+      <path d="M75 92q0-12 12-12h126q12 0 12 12v8q-12 22-25 0q-12 22-25 0q-12 22-25 0q-12 22-25 0q-12 22-25 0q-12 22-25 0z" fill="#ff9fbb"/>
+      <rect x="45" y="145" width="210" height="68" rx="12" fill="#ffc2d4"/>
+      <rect x="45" y="163" width="210" height="10" fill="#c6ecdd"/>
+      <rect x="25" y="213" width="250" height="12" rx="6" fill="#b9a5ee"/>
+    </svg>
+  </button>
+</section>
+<section id="album" hidden>
+  <h1>Memories</h1>
+  <div class="lights" aria-hidden="true">★☆★☆★☆★</div>
+  <div class="orbit"><div class="ring" id="ring"></div><div class="age">Happy<b>49</b></div></div>
+  <button class="plain env" id="env" aria-label="Letter">
+    <svg viewBox="0 0 200 140" width="100%"><rect width="200" height="140" rx="10" fill="#fffaf2"/><path d="M2 4L100 86L198 4" stroke="#e3a9bd" stroke-width="3" fill="#ffe3ec"/><circle cx="100" cy="82" r="20" fill="#ff9fbb"/><path d="M100 93c-18-11-11-25 0-16c11-9 18 5 0 16z" fill="#fffaf2"/></svg>
+  </button>
+</section>
+<section id="note" hidden>
+  <div class="letter" id="letter"><h2>Happy Birthday, Appa! 💜👑</h2>Hi Appa, 🥹
+
+I am your little daughter, your naughty daughter! ❤️😈
+
+You are my favourite person in the entire universe. No one can ever replace your place in my life, Daddy. I have loved you so much since my childhood, and that love will never change. 🧿💜
+
+But Appa, I know that I have made you feel bad and hurt you many times in 2026. I know that I have troubled you a lot this year. I am truly sorry for everything. I never wanted to hurt you intentionally. My physical and mental health struggles made me behave differently, and sometimes I showed all my pain through my actions. I know that was not right, and I am sorry, Pa. 🥺💜
+
+This year, I faced many problems, both physically and mentally. Honestly, I was not ready to accept everything that was happening to me. But because of your and Amma's support, I am doing okay today. You both gave me the confidence to face everything. You made me believe that I am strong enough to handle my problems. 🫂❤️
+
+More than anything, Pa, I am blessed to have a father who supports me like you do. No matter what problem I face, you always make me feel that you are there to protect me. You have spent so much money, time and love on me without thinking twice. I understand all those things, and I promise that I will never take them for granted. 🧿💜
+
+Whenever I feel low or think that I cannot continue anymore, you are the person who tells me, "You can do it. I am here for you." Sometimes, I don't even know what to do or how to make things better, but I promise that I will try my best to do something good with my life. As much as I can, I will work hard and make you both proud. 🥹👑
+
+I don't know how many parents would support their daughter like this, but I know how lucky I am to have you. 🥹💜
+
+There was a time when I felt so helpless, and I remember seeing you cry. That day, I decided something. No matter how difficult life becomes or how many problems come my way, I should never think negatively about my life. Seeing you like that made me realise how much I mean to you. I don't want to be the reason behind your tears, Appa. I want to see you happy and proud of me. ❤️🫂
+
+I will take good care of you, Pa. Please take care of yourself, too. 🧿💜
+
+You always tell me, "You are struggling now, but your future will be better." But Appa, it is not only me who is struggling. You and Amma are also working so hard for me. When I have a happy and successful future, I promise that I will take care of both of you just like you have taken care of me all these years. I want to give you both the happiness you deserve. 🥹❤️
+
+And Appa, one thing I really want to say is that I am so lucky to have you because you even think about what food I should eat every day and what snacks I might like. You always keep thinking about what to buy for me. That much love is something I can never explain. 😊💜
+
+It's not that I love you only because you buy me things or spend money on me. I have always loved you, and you know that very well. Whenever someone asks me, "Whom do you love more, Appa or Amma?" you already know my first answer will be <b>APPA!</b> ❤️👑
+
+I have never seen you as just my father. I have always seen you as my best friend, too. From my childhood, I have shared so many things with you. Whenever I was quiet, you would ask me what happened and what my problem was. That is how comfortable I have always been with you and Amma. 🫂💜
+
+But nowadays, I know I am not talking to you like I used to. Sometimes I am happy and talk to you so much, and sometimes I suddenly become irritated or angry. Even I don't understand why I behave like that sometimes. I know it is not good, and that is why I have been trying to control myself. I hope one day everything will become normal again, and I can talk to you freely just like before. 🥺❤️
+
+One more thing, Appa. I don't want to waste the love, money and effort you and Amma put into taking care of me. You both carefully prepare food for me and always think about my health. I don't want to ignore all those efforts and make unhealthy food choices without thinking. That is why I try to be careful about what I eat. Even when I feel like eating something, I remember your faces and all the things you do for me. Your love reminds me to take care of myself. 💜🧿
+
+I have also made a personal challenge for myself. By my next birthday, I want to work towards improving my health and, with my doctor's guidance, reducing my tablet dosage if it is medically possible. I am putting in my efforts, and I hope I can make progress. I know it will take time, but I will be patient and do my best. 🥹💪💜
+
+Appa, you have done so much for me. When I said I wanted to study engineering, you made it possible even though it was beyond what our family could comfortably afford. I am proud to say that I am the first person in our family to study engineering, and the credit goes to you and Amma. 👑❤️
+
+You always tell me that I am mature, but whatever maturity I have today is because of the things I have learned from you both. From my childhood, you made me study in an English-medium school, supported every little thing I asked for and gave me opportunities to grow. You have taught me so many things without even realising it. 🥹💜
+
+I may not say it every day, but I notice everything you do for me. ❤️
+
+I know I still have a lot to learn. I know I have made mistakes. But I genuinely want to become a better daughter, a better person and someone you can always be proud of. 🧿💜
+
+And finally, Appa, I want to tell you something. 🥹
+
+In the future, I want to take care of you and Amma just like you both have taken care of me. I want to give you everything I can. I want to see you enjoy life without worrying about me. I want to make you happy, take you to places, fulfil your wishes and give you all the love you have given me since childhood. 🫂❤️
+
+<b>You have spent your life taking care of me. One day, I want to spend my life taking care of you both.</b> 🥹💜👑
+
+I hope this year brings you lots of happiness, good health, peace and everything you wish for. Please stay healthy and happy always. I need you in my life for a very, very long time. 🧿❤️
+
+This is not just a birthday letter, Appa. These are all my true feelings that I have wanted to share with you and Amma for a very long time. I don't always know how to express my feelings in words, so I am using this opportunity to tell you everything that is in my heart. 🥹🫂💜
+
+<b>I LOVE YOU SO MUCH, APPA!</b> ❤️🧿👑
+
+You will always be my first favourite person, my biggest support, my forever best friend and my hero. 🥰💜
+
+Once again, Happy Birthday, Daddy! 🎂🎉👑💜
+
+With lots and lots of love,
+
+<b>Your little daughter,</b>
+<b>Your naughty daughter ❤️😈🧿</b></div>
+</section>
+</main>
+<button id="music" hidden aria-label="Music on or off">🔊</button>
+<button id="big" hidden aria-label="Close photo"><img id="bigimg" alt="Memory photo"></button>
+<script>
+// ===== Change photos and letter here =====
+const USERNAME = "sandhiya's dada";
+const PHOTOS = [0,1,2,3,4,5,6].map(i=>`img/${i}.jpg`);
+// =========================================
+const $ = id => document.getElementById(id);
+const clean = s => s.toLowerCase().replace(/[^a-z]/g,'');
+function show(id){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)}
+function rain(items,n){
+  for(let i=0;i<n*2.5;i++){
+    const s=document.createElement('span');
+    s.className='fall';const it=items[i%items.length];
+    if(it.endsWith('.png')){const g=new Image();g.src=it;g.className='eye';s.append(g)}else s.textContent=it;
+    s.style.cssText=`left:${Math.random()*90}vw;font-size:${20+Math.random()*20}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*2}s`;
+    s.onanimationend=()=>s.remove();
+    document.body.append(s);
+  }
+}
+// Background song
+const song=new Audio('img/song.mp3'); song.loop=true;
+function label(){$('music').textContent=song.paused?'🔇':'🔊'}
+song.onplay=song.onpause=label;
+function music(){$('music').hidden=false;song.play().catch(label)}
+$('music').onclick=()=>song.paused?music():song.pause();
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if(clean($('user').value)===clean(USERNAME)) {show('hello');music()}
+  else $('err').textContent='That username is not right. Please try again 🙂';
+};
+let gone=false;
+$('first').onclick=()=>{
+  if(gone)return;gone=true;
+  rain(['img/eye.png','💜'],40);setTimeout(()=>show('party'),1800);
+};
+let touch=0;
+['Happy','Birthday'].forEach((word,w)=>{
+  const row=document.createElement('div');
+  [...word].forEach((ch,i)=>{const l=document.createElement('span');l.textContent=ch;l.style.animationDelay=`${(w*5+i)*.09}s,${(w*5+i)*.15}s`;row.append(l)});
+  $('wish').append(row);
+});
+$('cake').onclick=()=>{
+  touch++;
+  if(touch===1){$('cake').classList.add('blown');$('cakehead').hidden=true;$('wish').hidden=false;rain(['🥳','🎉','🎈','✨','💜'],50)}
+  else if(touch===2){rain(['🎊','✨','💜'],40);setTimeout(()=>show('album'),1200)}
+};
+PHOTOS.forEach((src,i)=>{
+  const a=i/PHOTOS.length*2*Math.PI, b=document.createElement('button'), img=new Image();
+  b.className='frame';b.style.left=50+36*Math.cos(a)+'%';b.style.top=50+36*Math.sin(a)+'%';
+  img.src=src;img.alt='Memory '+(i+1);b.append(img);
+  b.onclick=()=>{$('bigimg').src=src;$('big').hidden=false};
+  $('ring').append(b);
+});
+$('big').onclick=()=>$('big').hidden=true;
+$('env').onclick=()=>{show('note');rain(['🌹','🌸','🌹'],70)};
+</script>
+</body></html>
